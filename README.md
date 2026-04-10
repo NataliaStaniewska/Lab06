@@ -1,74 +1,18 @@
+**Zadanie 3.**
 
-## Instrukcja uruchomienia apliakcji
+Aplikację udało się poprawnie uruchomić z użyciem serwisu Render. Endpint /predict również działa poprawnie 
 
+![](zad3v1.png)
+![](zad3v2.png)
 
-### Uruchomienie aplikacji lokalnie
-Wymagania:\
-Python 3.9 lub nowszy
-pip
+**Zadanie 4.**
 
-Kroki
-1. Przejdź do katalogu projektu.
-2. Utwórz i aktywuj środowisko wirtualne.
-3. Zainstaluj wymagane biblioteki:
-pip install -r requirements.txt
-4. Uruchom aplikację:
-uvicorn app:app --host 0.0.0.0 --port 8000
+Wdrożenie aplikacji w modelu serverless, jest wygodne, bo nie trzeba samodzielnie konfigurować całego serwera. Aplikację można szybko opublikować, łatwo połączyć z repozytorium i uruchomić. Jest to duża zaleta, szczególnie przy prostych projektach. Wadą takiego rozwiązania jest mniejsza kontrola nad środowiskiem i zależność od platformy. 
+Wdrożenie na własnym serwerze daje większą kontrolę nad konfiguracją i całym środowiskiem, ale wymaga więcej pracy. Trzeba samodzielnie zadbać o instalację, bezpieczeństwo, aktualizacje i utrzymanie aplikacji. Jest to bardziej elastyczne rozwiązanie, ale też trudniejsze i bardziej czasochłonne. 
 
+**Zadanie 5.**
 
-### Uruchomienie aplikacji za pomocą Dockera
-Wymagania:\
-Docker Desktop lub Docker Engine
+W aplikacji dodałam obsługę zmiennej środowiskowej MODEL_VERSION. Następnie w panelu Render zdefiniowałam wartość tej zmiennej jako v1.  Endpoint /info zwrócił zdefiniowana wartość, co potwierdza poprawne działanie zmiennej.
 
-
-Kroki\
-1.Zbuduj obraz Dockera:\
-docker build -t fastapi-ml-app .\
-2.Uruchom kontener:\
-docker run -p 8000:8000 fastapi-ml-app
-
-
-### Uruchomienie aplikacji za pomocą Docker Compose
-Wymagania:\
-Docker\
-Docker Compose
-
-Kroki\
-1.Uruchom usługi z pliku docker-compose.yml:
-docker compose up --build
-
-
-
-### Konfiguracja aplikacji
-Obecna wersja aplikacji nie wymaga podawania dodatkowych parametrów konfiguracyjnych, ponieważ:
-dane treningowe są zapisane bezpośrednio w kodzie,
-model trenowany jest automatycznie przy starcie aplikacji.
-
-Aplikację można konfigurować przy użyciu:
-zmiennych środowiskowych,\
-parametrów przekazywanych przy uruchomieniu kontenera,\
-plików konfiguracyjnych.
-
-### Test działania aplikacji
-Przykładowe wywołanie endpointu /predict przy użyciu curl:\
-curl -X POST "http://localhost:8000/predict" \
--H "Content-Type: application/json" \
--d '{"x": 7}'
-
-Przykładowa odpowiedź:\
-{
-  "x": 7.0,
-  "prediction": 14.000000000000002
-}
-### Wymagane zasoby
-1. Python 3.9+ lub środowisko Docker
-2. plik requirements.txt
-3. wolny port 8000
-
-W przypadku uruchamiania przez Docker Compose wymagany jest również drugi serwis zdefiniowany w pliku docker-compose.yml.
-
-------------------------------------------------------
-
-Podczas Laboratorium udało mi się poprawnie uruchomić aplikację i przetestować jej działanie.
-
-![](screen.png)
+![](zad5v1.png)
+![](zad5v2.png)
