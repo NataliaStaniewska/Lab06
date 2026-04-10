@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from sklearn.linear_model import LinearRegression
 import numpy as np
+import os
 
 app = FastAPI()
 
@@ -39,7 +40,8 @@ def info():
     return {
         "model_type": "LinearRegression",
         "number_of_features": 1,
-        "training_samples": len(X)
+        "training_samples": len(X),
+        "model_version": os.getenv("MODEL_VERSION", "brak")
     }
 
 @app.get("/health")
